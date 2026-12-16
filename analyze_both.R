@@ -59,7 +59,17 @@ negative_miRNA_targets_tibble <- filter(miRNA_targets, mature_mirna_id %in% nega
 negative_miRNA_targets <- pull(negative_miRNA_targets_tibble, target_entrez) %>%
   unique() # 131 target genes for 5 miRNA that were underexpressed in tumors.
 
-intersect(c(positive_miRNA_targets, negative_miRNA_targets), c(both_mRNA_positive_FC_gene, both_mRNA_negative_FC_gene)) %>%
+both_mRNA <- intersect(c(positive_miRNA_targets, negative_miRNA_targets), c(both_mRNA_positive_FC_gene, both_mRNA_negative_FC_gene))
+
+intersect(c(positive_miRNA_targets, negative_miRNA_targets), both_mRNA_positive_FC_gene) %>%
+  unique() %>%
+  print()
+
+intersect(c(positive_miRNA_targets, negative_miRNA_targets), both_mRNA_negative_FC_gene) %>%
+  unique() %>%
+  print()
+
+both_mRNA %>%
   length() # 10 all relationships
 intersect(negative_miRNA_targets, both_mRNA_positive_FC_gene) %>%
   length() # 5 negative inverse/expected

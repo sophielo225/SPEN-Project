@@ -242,3 +242,9 @@ if (!dir.exists("differential_expression_results")) {
 }
 write_tsv(gse43796_result, "differential_expression_results/gse43796_differential_expression_results.tsv", na = "NA")
 write_tsv(gse140719_result, "differential_expression_results/gse140719_differential_expression_results.tsv", na = "NA")
+
+both_miRNA = inner_join(gse43796_result, gse140719_result, by = "MIMAT_ID")
+
+ggplot(both_miRNA, aes(x = logFC.x, y = logFC.y)) +
+  geom_point() +
+  theme_bw()

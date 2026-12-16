@@ -341,3 +341,8 @@ if (!dir.exists("differential_expression_results")) {
 }
 write_tsv(gse43795_results, "differential_expression_results/gse43795_differential_expression_results.tsv", na = "NA")
 write_tsv(emexp_1914_results, "differential_expression_results/emexp_1914_differential_expression_results.tsv", na = "NA")
+
+both_mRNA = inner_join(gse43795_results, emexp_1914_results, by = "Entrez_Gene_ID")
+ggplot(both_mRNA, aes(x = logFC.x, y = logFC.y)) +
+  geom_point() +
+  theme_bw()

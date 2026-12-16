@@ -12,11 +12,12 @@ plotmRNAExpressionData <- function(data, title, out_file_path) {
   
   ggplot(data, aes(x = Label, y = Value)) +
     geom_boxplot(outlier.shape = NA) +
-    geom_jitter(aes(color = Label), size = 3, alpha = 0.6) +
-    theme_bw(base_size = 16) +
+    geom_jitter(aes(fill = Label), size = 2, alpha = 0.6, shape = 21, color = "black") +
+    theme_bw(base_size = 14) +
     ggtitle(title) +
     theme(plot.title = element_text(hjust = 0.5)) +
-    labs(color = "") +
+    labs(x = "", y = "Expression level") +
+    guides(fill = FALSE) +
     facet_wrap(vars(HGNC_Symbol))
   
   ggsave(out_file_path, width = 6.5, height = 6)
@@ -29,5 +30,4 @@ GSE43795_labels = read_tsv("GSE43795_labels.tsv.gz")
 e_mexp_1914_exprs = read_tsv("E-MEXP-1914_exprs.tsv.gz") %>%
   mutate(Entrez_Gene_ID = as.character(Entrez_Gene_ID))
 
-plotmRNAExpressionData(getmRNAExpressionPlotData(GSE43795_exprs, GSE43795_labels, "4609"), "GSE43795 - underexpressed", "figures/GSE43795_mRNA_underexpressed.pdf")
-plotmRNAExpressionData(getmRNAExpressionPlotData(GSE43795_exprs, GSE43795_labels, c("867", "9425", "23035", "5590", "9839")), "GSE43795 - overexpressed", "figures/GSE43795_mRNA_overexpressed.pdf")
+plotmRNAExpressionData(getmRNAExpressionPlotData(GSE43795_exprs, GSE43795_labels, both_mRNA), "GSE43795 (mRNA)", "figures/GSE43795_mRNA.pdf")
